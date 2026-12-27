@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>korboa</title>
+<style>
+:root{color-scheme:light;--kor:#083335;--boa:#aa4013}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#fff4e3;font-family:"Comic Sans MS","Chalkboard SE",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:20px;color:var(--kor)}
+#logo{margin:0;font-family:"Helvetica Now Display","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(5rem,24vw,14rem);line-height:1;letter-spacing:-.05em;cursor:pointer;user-select:none;animation:pop .9s cubic-bezier(.3,1.8,.5,1) both,wobble 3.5s ease-in-out .9s infinite}
+#logo .k{color:var(--kor)}
+#logo .b{color:var(--boa)}
+#logo:hover{animation:jiggle .35s linear infinite}
+#logo.spin{animation:spin .8s ease-in-out}
+@keyframes pop{from{transform:scale(0) rotate(-25deg)}to{transform:scale(1) rotate(0)}}
+@keyframes wobble{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-14px)}}
+@keyframes jiggle{0%,100%{transform:rotate(-4deg) scale(1.04)}50%{transform:rotate(4deg) scale(1.04)}}
+@keyframes spin{to{transform:rotate(720deg) scale(1)}}
+#msg{margin-top:34px;font-size:clamp(1.1rem,3.2vw,1.7rem);min-height:2.4em;font-weight:700}
+small{margin-top:8px;color:#8a6a50;font-size:.95rem}
+.bit{position:fixed;top:-60px;font-size:2rem;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){#logo,#logo:hover{animation:none}}
+</style>
+</head>
+<body>
+<h1 id="logo" aria-label="korboa"><span class="k">kor</span><span class="b">boa</span></h1>
+<div id="msg">coming soon… probably</div>
+<small>(go on, click the logo)</small>
+<script>
+var msgs=["ouch, that tickled","stop poking me","coming soon… probably","still building. with spoons.","nothing to see here. everything to see here.","please hold, we are being goofy","boing!","korboa has left the chat","yes, it is a website","10/10 would click again"];
+var emo=["⭐","🌟","✨","💫"];
+var n=0,logo=document.getElementById("logo"),msg=document.getElementById("msg");
+logo.addEventListener("click",function(){
+n++;msg.textContent=msgs[n%msgs.length];
+logo.classList.remove("spin");void logo.offsetWidth;logo.classList.add("spin");
+for(var i=0;i<24;i++){var s=document.createElement("span");s.className="bit";s.textContent=emo[Math.floor(Math.random()*emo.length)];s.style.left=Math.random()*100+"vw";s.style.animationDuration=(2+Math.random()*2.5)+"s";document.body.appendChild(s);setTimeout(function(x){x.remove()},5000,s);}
+});
+</script>
+</body>
+</html>
